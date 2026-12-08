@@ -413,11 +413,8 @@ func (u *UI) handle(k string) (bool, string) {
 		u.focusConv = false
 		u.prev = nil
 		return false, ""
-	case k == "wheel-up":
-		u.infoScroll = max(0, u.infoScroll-3)
-		return false, ""
-	case k == "wheel-down":
-		u.infoScroll += 3
+	case strings.HasPrefix(k, "wheel-"):
+		u.wheel(k)
 		return false, ""
 	case strings.HasPrefix(k, "click:"):
 		u.click(k)
@@ -510,6 +507,40 @@ func (u *UI) handle(k string) (bool, string) {
 		u.refilter()
 	}
 	return false, ""
+}
+
+// wheel scrolls whichever box the pointer is over.
+func (u *UI) wheel(k string) {
+	p := strings.Split(k, ":")
+	if len(p) != 3 {
+		return
+	}
+	d := 1
+	if p[0] == "wheel-up" {
+		d = -1
+	}
+	x, _ := strconv.Atoi(p[1])
+	y, _ := strconv.Atoi(p[2])
+	split, lw, _ := u.layout(u.gw)
+	switch {
+	case !split || x <= lw:
+		if n := len(u.filtered); n > 0 {
+			if s := max(0, min(n-1, u.sel+d)); s != u.sel {
+				u.sel = s
+				u.onSelect()
+			}
+		}
+	case y <= convH:
+		if ss := u.sess(); len(ss) > 0 {
+			if !u.focusConv {
+				u.focusConv = true // first tick just focuses, keeping the current row
+				return
+			}
+			u.csel = max(0, min(len(ss)-1, u.csel+d))
+		}
+	default:
+		u.infoScroll = max(0, u.infoScroll+3*d)
+	}
 }
 
 func (u *UI) click(k string) {

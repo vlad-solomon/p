@@ -146,13 +146,14 @@ func csi(s string) string {
 		b, _ := strconv.Atoi(p[0])
 		x, _ := strconv.Atoi(p[1])
 		y, _ := strconv.Atoi(p[2])
+		pos := ":" + strconv.Itoa(x) + ":" + strconv.Itoa(y)
 		switch {
 		case b == 64:
-			return "wheel-up"
+			return "wheel-up" + pos
 		case b == 65:
-			return "wheel-down"
+			return "wheel-down" + pos
 		case b == 0 && fin == 'M':
-			return "click:" + strconv.Itoa(x) + ":" + strconv.Itoa(y)
+			return "click" + pos
 		}
 		return "other"
 	}
