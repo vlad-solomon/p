@@ -11,13 +11,24 @@ Press → to move into the Claude column and pick a past conversation to resume 
 
 ## Install
 
-```sh
-go install github.com/vlad-solomon/p@latest
-echo 'eval "$(p init zsh)"' >> ~/.zshrc    # or: eval "$(p init bash)" in ~/.bashrc
-```
+1. Install the binary:
 
-Make sure `$(go env GOPATH)/bin` (usually `~/go/bin`) is on your `PATH`,
-or install somewhere that already is: `GOBIN=~/.local/bin go install .`
+   ```sh
+   go install github.com/vlad-solomon/p@latest
+   ```
+
+   Make sure `$(go env GOPATH)/bin` (usually `~/go/bin`) is on your `PATH`,
+   or install somewhere that already is: `GOBIN=~/.local/bin go install github.com/vlad-solomon/p@latest`
+
+2. Add these lines to `~/.zshrc` (or `~/.bashrc`, with `p init bash`), pointing `P_BASE`
+   at the folder that holds your projects:
+
+   ```sh
+   export P_BASE="$HOME/Code"
+   eval "$(p init zsh)"
+   ```
+
+3. Open a new terminal (or `source ~/.zshrc`).
 
 The shell line is needed because a program can't change its parent shell's directory;
 it defines a small `p` function that runs the picker and `cd`s for you.
@@ -31,5 +42,3 @@ p --cr     ...then claude --resume
 ```
 
 Picking a conversation in the Claude column always resumes that conversation.
-
-Projects are read from `$P_BASE` (default `~/Code/vlad-solomon`).

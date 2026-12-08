@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 func main() {
@@ -24,8 +25,12 @@ func main() {
 	}
 	base := os.Getenv("P_BASE")
 	if base == "" {
+		fmt.Fprintln(os.Stderr, `p: P_BASE is not set; point it at your projects folder, e.g. export P_BASE="$HOME/Code"`)
+		os.Exit(1)
+	}
+	if base == "~" || strings.HasPrefix(base, "~/") {
 		h, _ := os.UserHomeDir()
-		base = filepath.Join(h, "Code", "vlad-solomon")
+		base = filepath.Join(h, base[1:])
 	}
 	items := loadProjects(base)
 	if len(items) == 0 {

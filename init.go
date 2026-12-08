@@ -32,5 +32,5 @@ const usage = `usage:
                       eval "$(p init zsh)"
 
 env:
-  P_BASE            folder to scan for projects (default ~/Code/vlad-solomon)
+  P_BASE            folder to scan for projects (required)
 `
