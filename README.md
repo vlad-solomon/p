@@ -45,22 +45,16 @@ Picking a conversation in the Claude column always resumes that conversation.
 
 ### Keys
 
-Type to filter projects. The right side (Claude conversations + Info) shows when the
-terminal is at least 100 columns wide.
+Just start typing to filter.
 
-| Key | Projects (default) | Claude column |
-| --- | --- | --- |
-| `↑` / `↓` | move selection | move selection |
-| `PgUp` / `PgDn` | jump 10 projects | |
-| `Enter` | cd into project | cd and resume that conversation |
-| `→` | move cursor in the search; at the end of the search, focus the Claude column | |
-| `←` | move cursor in the search | back to projects |
-| `Esc` | clear the search | back to projects |
-| typing / `Backspace` | edit the search | back to projects and edit the search |
-| `Ctrl-U` / `Ctrl-W` | delete to start of search / previous word | |
-| `Home` / `End` | cursor to start / end of the search | |
-| `Ctrl-/` | show / hide the right side | show / hide the right side |
-| `Ctrl-C` | quit | quit |
+| Key | Action |
+| :-- | :-- |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Move through the list |
+| <kbd>Enter</kbd> | Open the project, or resume the selected conversation |
+| <kbd>→</kbd> | Jump into the Claude column |
+| <kbd>←</kbd> / <kbd>Esc</kbd> | Back to projects (<kbd>Esc</kbd> in projects clears the search) |
+| <kbd>Ctrl</kbd> <kbd>/</kbd> | Show or hide the side panel |
+| <kbd>Ctrl</kbd> <kbd>C</kbd> | Quit |
 
-Mouse: click a project or conversation to select it; the scroll wheel scrolls whichever
-box the pointer is over (Projects, Claude or Info).
+Click to select, and scroll over any box to scroll it.
+The side panel needs a terminal at least 100 columns wide.
