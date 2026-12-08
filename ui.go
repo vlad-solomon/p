@@ -60,6 +60,7 @@ func newUI(items []*Item) *UI {
 		u.maxBr = max(u.maxBr, len([]rune(it.Branch)))
 	}
 	u.filtered = filterItems(items, "")
+	u.onSelect() // load details for the first project right away
 	return u
 }
 
