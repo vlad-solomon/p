@@ -1,4 +1,5 @@
 // p: project picker. Prints the chosen directory on stdout; the shell wrapper cds into it.
+// If a Claude conversation was picked, its session id follows on a second line.
 package main
 
 import (
@@ -8,6 +9,19 @@ import (
 )
 
 func main() {
+	if args := os.Args[1:]; len(args) > 0 {
+		switch {
+		case args[0] == "init" && len(args) == 2 && (args[1] == "zsh" || args[1] == "bash"):
+			fmt.Print(shellInit)
+			return
+		case args[0] == "-h" || args[0] == "--help" || args[0] == "help":
+			fmt.Print(usage)
+			return
+		case args[0] != "--c" && args[0] != "--cr":
+			fmt.Fprint(os.Stderr, usage)
+			os.Exit(2)
+		}
+	}
 	base := os.Getenv("P_BASE")
 	if base == "" {
 		h, _ := os.UserHomeDir()

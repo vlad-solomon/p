@@ -431,6 +431,10 @@ func (u *UI) handle(k string) (bool, string) {
 			u.csel = (u.csel + 1) % len(ss)
 		case k == "enter":
 			if it := u.current(); it != nil {
+				if u.csel < len(ss) {
+					// second line: session id for the shell wrapper to resume
+					return true, it.Path + "\n" + ss[u.csel].ID
+				}
 				return true, it.Path
 			}
 		case k == "left" || k == "esc":
