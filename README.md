@@ -6,9 +6,13 @@ Press → to move into the Claude column and pick a past conversation to resume 
 ## Install
 
 ```sh
-go install .                       # from a clone of this repo; puts `p` in $(go env GOPATH)/bin
-echo 'eval "$(p init zsh)"' >> ~/.zshrc    # or: eval "$(p init bash)" in ~/.bashrc
+go env -w GOPRIVATE=github.com/vlad-solomon/*   # once per machine: the repo is private
+go install github.com/vlad-solomon/p@latest     # or `go install .` from a clone
+echo 'eval "$(p init zsh)"' >> ~/.zshrc         # or: eval "$(p init bash)" in ~/.bashrc
 ```
+
+Go fetches the private repo with git, so git needs GitHub access
+(e.g. `gh auth login` and `gh auth setup-git`).
 
 Make sure `$(go env GOPATH)/bin` (usually `~/go/bin`) is on your `PATH`,
 or install somewhere that already is: `GOBIN=~/.local/bin go install .`
